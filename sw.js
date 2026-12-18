@@ -1,5 +1,5 @@
-const CACHE = 'hansik-memory-15';
-const FILES = ['./','./index.html','./styles.css?v=14','./data.js?v=14','./app.js?v=14','./manifest.webmanifest','./icon.svg'];
+const CACHE = 'hansik-memory-16';
+const FILES = ['./','./index.html','./styles.css?v=14','./data.js?v=14','./app.js?v=14','./manifest.webmanifest?v=2','./icon.svg?v=2','./apple-touch-icon.png?v=2','./icon-192.png?v=2'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('hansik-memory-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
